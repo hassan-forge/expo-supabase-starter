@@ -130,6 +130,14 @@ cd supabase/functions/send-push
 deno test
 ```
 
+## Security
+
+- **Row level security on every user table.** `profiles` has RLS on, and its policies only let a signed-in user read and update their own row.
+- **Only the publishable key ships in the app.** The service role key is never used in the app or the Edge Function, so a leaked build cannot bypass RLS.
+- **The Edge Function runs as the caller.** `send-push` creates its Supabase client with the caller's own `Authorization` header and checks the user with `auth.getUser()`, so it can only read and clear that user's push token.
+- **OAuth done the safe way.** Google sign-in uses PKCE through the system browser, and Sign in with Apple sends a hashed nonce.
+- **Sessions refresh only in the foreground**, so a backgrounded app is not holding a live refresh loop.
+
 ## What's deliberately not here
 
 - **No state management library.** Auth state lives in one React context and profile data in a small hook. Add TanStack Query or Zustand when the app grows into it.
