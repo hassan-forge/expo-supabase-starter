@@ -130,6 +130,23 @@ cd supabase/functions/send-push
 deno test
 ```
 
+## What's deliberately not here
+
+- **No state management library.** Auth state lives in one React context and profile data in a small hook. Add TanStack Query or Zustand when the app grows into it.
+- **No payments.** They differ too much between apps (RevenueCat, Stripe, in-app purchases) to pick one for you.
+- **No sending pushes from the app itself.** Notifications go out from the Edge Function, so Expo access tokens never ship inside the app.
+- **No analytics or crash reporting.** Add Sentry or PostHog once you know what you want to measure.
+
+## Troubleshooting
+
+| Symptom | Cause and fix |
+| --- | --- |
+| Push notifications do nothing in a simulator | Push needs a physical device and an EAS project ID. Run `npx eas-cli@latest init` and build on a phone |
+| "No device registered for push notifications" | Tap **Enable push notifications** first, so the token is saved to your profile |
+| Confirmation or reset emails open a browser page instead of the app | Add the app's redirect URL to **Authentication → URL Configuration** in Supabase |
+| Google sign-in fails or comes back without a session | Check that the Google provider is enabled with its client ID and secret, and that the redirect URL from step 4 is added |
+| Sign in with Apple is missing on Android | It is native to iOS only; Android users sign in with email or Google |
+
 ## Scripts
 
 | Command | What it does |
